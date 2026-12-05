@@ -2,6 +2,8 @@
 
 A full-stack web application for managing event registration with user authentication, participant management, and admin capabilities. Built with React for the frontend and Express.js for the backend, featuring Google OAuth authentication and MongoDB persistence.
 
+**Project context:** Academic project. No longer in active development.
+
 ## Key Features
 
 - **User Registration & Authentication**: Google OAuth 2.0 integration for seamless login
@@ -65,13 +67,13 @@ Before you begin, ensure you have the following installed:
 - Disk Space: 500MB
 - Operating System: Windows, macOS, or Linux
 
-## Installation & Setup
+## Getting Started
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PacharaponK/barcamp10-register.git
-cd registration-app
+git clone https://github.com/thanaphatpanmas/barcamp-register-9.git
+cd barcamp-register-9
 ```
 
 ### 2. Backend Setup
@@ -80,27 +82,12 @@ cd registration-app
 
 ```bash
 cd server-js
-npm install
+npm ci
 ```
 
-#### 2.2 Configure Environment Variables
+#### 2.2 Configure the backend
 
-Create a `.env` file in the `server-js` directory based on `.env.example`:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` with your configuration (see [Environment Variables](#environment-variables) section below).
-
-#### 2.3 Verify Database Connection
-
-Ensure MongoDB is running and the `DATABASE_URI` in `.env` is correct:
-
-```bash
-# Test connection (optional)
-node -e "require('mongoose').connect(process.env.DATABASE_URI).then(() => console.log('Connected')).catch(err => console.error(err))"
-```
+Create `server-js/.env` and set `DATABASE_URI`, `CLIENT_URL`, and `PORT` for local development. The local frontend uses `http://localhost:3000`. To test Google sign-in, also set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_CLIENT_REDIRECT_URI` using your own OAuth application. See [the server entry point](server-js/src/index.js) and [authentication configuration](server-js/src/config.js) for the settings the application reads.
 
 #### 2.4 Start the Backend Server
 
@@ -112,7 +99,7 @@ npm run dev
 node src/index.js
 ```
 
-The server will start on `http://localhost:8080` (or your configured PORT).
+Use the local backend URL that corresponds to the `PORT` you configured.
 
 ### 3. Frontend Setup
 
@@ -120,12 +107,12 @@ The server will start on `http://localhost:8080` (or your configured PORT).
 
 ```bash
 cd ../client-js
-npm install
+npm ci
 ```
 
 #### 3.2 Configure API Endpoint
 
-Update the API configuration in `src/services/config.js` if needed to match your backend URL.
+Set `VITE_API_PREFIX` and `VITE_API_PREFIX_AUTH` in `client-js/.env` for your local backend. See [the frontend API configuration](client-js/src/services/config.js) for how both values are used.
 
 #### 3.3 Start the Development Server
 
@@ -141,6 +128,11 @@ The application will be available at `http://localhost:3000`.
 2. You should see the registration page
 3. Test Google OAuth login with your configured credentials
 4. Check admin console at appropriate route with admin credentials
+
+## Project Structure
+
+- [client-js](client-js/) contains the registration frontend.
+- [server-js](server-js/) contains the registration API and database integration.
 
 ## Available Scripts
 
@@ -297,8 +289,8 @@ docker-compose -f dockercompose.yml ps
 ssh user@your-server-ip
 
 # Clone repository
-git clone https://github.com/PacharaponK/barcamp10-register.git
-cd registration-app/server-js
+git clone https://github.com/thanaphatpanmas/barcamp-register-9.git
+cd barcamp-register-9/server-js
 
 # Install dependencies
 npm install
@@ -460,16 +452,9 @@ npx husky install
 npm install --save-dev @commitlint/cli @commitlint/config-conventional
 ```
 
-## License
+## Project Reference
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-MIT License summary:
-- You can use, modify, and distribute this software freely
-- You must include a copy of the license in any distribution
-- The software is provided "as is" without warranty
-
----
+The original documentation references the [Barcamp registration project](https://github.com/PacharaponK/barcamp10-register) and identifies its license as MIT.
 
 ## Support & Contact
 
